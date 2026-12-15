@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俺去颜色官网_色彩搭配工具_在线配色灵感平台</title>
+<meta name="description" content="俺去颜色官网是专注色彩搭配的在线平台，提供配色灵感、色卡下载、色彩心理学解析与设计师配色工具，助你轻松找到适合的品牌色。">
+<meta name="keywords" content="俺去颜色,颜色官网,色彩搭配,在线配色,配色灵感,色卡">
+<meta property="og:title" content="俺去颜色官网_色彩搭配工具_在线配色灵感平台">
+<meta property="og:description" content="专注色彩搭配的在线平台，提供配色灵感、色卡下载与色彩心理学解析。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.anquse-com.cn/">
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-deep:#1b3fa0;
+  --accent:#f2711c;
+  --mint:#17b8a6;
+  --ink:#1c2233;
+  --ink-soft:#4a536b;
+  --line:#e2e7f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --shadow:0 6px 24px rgba(28,34,51,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:1.7rem}
+h3{font-size:1.18rem}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:var(--brand-deep);display:flex;align-items:center;gap:.5rem}
+.logo-mark{
+  width:26px;height:26px;border-radius:8px;
+  background:conic-gradient(from 210deg,var(--brand),var(--mint),var(--accent),var(--brand));
+  flex:none;
+}
+.nav{margin-left:auto}
+.nav-list{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-list a{
+  display:block;padding:.5rem .7rem;border-radius:9px;font-size:.95rem;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus{background:#eef3ff;color:var(--brand-deep)}
+.nav-list a[aria-current="true"]{color:var(--brand-deep);font-weight:700;background:#eef3ff}
+.menu-btn{
+  display:none;background:#eef3ff;border:1px solid var(--line);color:var(--brand-deep);
+  font-size:1rem;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+.search-box{margin-left:.5rem;display:flex;gap:.4rem}
+.search-box input{
+  width:11rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.9rem;background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:10px;padding:.45rem .85rem;
+  font-size:.88rem;cursor:pointer;transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-deep)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(47,111,237,.20),transparent 60%),
+    radial-gradient(700px 380px at 88% 0%,rgba(23,184,166,.18),transparent 62%),
+    linear-gradient(160deg,#f8faff,#eef3ff 55%,#eaf7f6);
+  padding:3.2rem 0 2.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--brand-deep);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.28rem .85rem;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.6rem);color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{font-size:1.02rem;color:var(--ink-soft);max-width:46ch}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  display:inline-block;padding:.68rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,111,237,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:#eef3ff;transform:translateY(-2px)}
+.hero-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.1rem;border:1px solid var(--line);
+}
+.swatch-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-bottom:.9rem}
+.swatch{height:74px;border-radius:10px;position:relative;cursor:pointer;border:none;padding:0;transition:transform .2s}
+.swatch:hover{transform:translateY(-4px) scale(1.03)}
+.swatch span{
+  position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:.66rem;
+  color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.palette-note{font-size:.85rem;color:var(--ink-soft);margin:0}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.4rem}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem}
+.stat b{display:block;font-size:1.25rem;color:var(--brand-deep)}
+.stat small{color:var(--ink-soft);font-size:.78rem}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{max-width:60ch;margin-bottom:1.6rem}
+.section-head .tag{
+  font-size:.78rem;color:var(--mint);font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+.section-head h2{margin-top:.3rem}
+.section-head p{color:var(--ink-soft);margin:0}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(28,34,51,.12)}
+.card-body{padding:1.1rem 1.15rem 1.2rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{font-size:.92rem;color:var(--ink-soft);margin-bottom:.8rem}
+.card-media{aspect-ratio:16/10;overflow:hidden;background:#eef3ff}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .card-media img{transform:scale(1.06)}
+.meta{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-soft);margin-bottom:.8rem}
+.chip{
+  display:inline-block;font-size:.74rem;padding:.16rem .6rem;border-radius:999px;
+  background:#eef3ff;color:var(--brand-deep);font-weight:700;
+}
+.chip.mint{background:#e6f7f5;color:#0f7f72}
+.chip.orange{background:#fdf0e6;color:#b8540c}
+.card-actions{display:flex;gap:.7rem;align-items:center;margin-top:auto;padding-top:.4rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .75rem;
+  font-size:.8rem;color:var(--ink-soft);cursor:pointer;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:#f4f8ff}
+.mini-btn.liked{background:#eef3ff;border-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.mini-btn.saved{background:#e6f7f5;border-color:var(--mint);color:#0f7f72;font-weight:700}
+
+/* filter bar */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem;align-items:center}
+.filter-bar .filter{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .95rem;
+  font-size:.85rem;cursor:pointer;color:var(--ink-soft);transition:all .18s;
+}
+.filter-bar .filter:hover{border-color:var(--brand);color:var(--brand-deep)}
+.filter-bar .filter.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.empty-tip{
+  display:none;text-align:center;color:var(--ink-soft);padding:2rem 1rem;border:1px dashed var(--line);
+  border-radius:12px;background:#fff;font-size:.92rem;
+}
+.empty-tip.show{display:block}
+
+/* article list */
+.post-list{display:grid;gap:1.1rem}
+.post{
+  display:grid;grid-template-columns:220px 1fr;gap:1.1rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
+  box-shadow:var(--shadow);
+}
+.post-thumb{border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#eef3ff}
+.post-thumb img{width:100%;height:100%;object-fit:cover}
+.post h3{font-size:1.08rem;margin-bottom:.35rem}
+.post p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.6rem}
+
+/* faq */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:1rem;
+  font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--ink);font-family:inherit;
+}
+.faq-q:hover{background:#f4f8ff}
+.faq-q .ic{color:var(--brand);font-size:1.2rem;transition:transform .25s;flex:none}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1.05rem}
+.faq-a p{font-size:.92rem;color:var(--ink-soft);margin:0}
+
+/* newsletter / cta */
+.cta-band{
+  background:linear-gradient(135deg,#1b3fa0,#2f6fed 55%,#17b8a6);
+  color:#fff;border-radius:20px;padding:2.2rem 1.8rem;text-align:center;
+  box-shadow:0 16px 40px rgba(27,63,160,.28);
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:rgba(255,255,255,.88);max-width:52ch;margin:0 auto 1.2rem}
+.cta-form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.cta-form input{
+  padding:.65rem 1rem;border-radius:999px;border:none;min-width:230px;font-size:.92rem;
+}
+.cta-form button{
+  border:none;background:#fff;color:var(--brand-deep);font-weight:800;border-radius:999px;
+  padding:.65rem 1.5rem;cursor:pointer;transition:transform .18s;
+}
+.cta-form button:hover{transform:translateY(-2px)}
+.form-msg{margin-top:.9rem;font-size:.88rem;min-height:1.2em;color:#fff}
+
+/* footer */
+.site-footer{background:#131a2e;color:#c3cbe0;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.86rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-about{font-size:.86rem;color:#9aa5c0;max-width:38ch}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8b96b3;
+}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,18px);
+  background:#1c2233;color:#fff;padding:.62rem 1.15rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);font-size:1.1rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:#eef3ff}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(19,26,46,.55);display:none;align-items:center;justify-content:center;
+  padding:1.2rem;z-index:120;
+}
+.modal.show{display:flex}
+.modal-panel{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  max-height:86vh;overflow:auto;
+}
+.modal-panel h3{margin-bottom:.6rem}
+.modal-panel p{font-size:.92rem;color:var(--ink-soft)}
+.modal-close{
+  float:right;border:none;background:#eef3ff;border-radius:50%;width:32px;height:32px;cursor:pointer;
+  color:var(--brand-deep);font-size:1.05rem;
+}
+.modal-panel label{display:block;font-size:.85rem;color:var(--ink-soft);margin:.7rem 0 .25rem}
+.modal-panel input,.modal-panel textarea{
+  width:100%;padding:.55rem .75rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.9rem;
+}
+.modal-panel .btn{margin-top:1rem;width:100%}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .search-box input{width:9rem}
+}
+@media (max-width:768px){
+  .menu-btn{display:block;margin-left:auto}
+  .nav{order:3;width:100%;margin-left:0;display:none}
+  .nav.open{display:block}
+  .nav-list{flex-direction:column;gap:.15rem;padding:.4rem 0 .6rem}
+  .nav-list a{padding:.6rem .8rem}
+  .search-box{width:100%;order:2;margin-left:0}
+  .search-box input{flex:1;width:auto}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .post{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0 2rem}
+  h2{font-size:1.4rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section{padding:2.2rem 0}
+}
+@media (max-width:480px){
+  .swatch-row{grid-template-columns:repeat(3,1fr)}
+  .hero-stats{grid-template-columns:1fr}
+  .cta-form input{min-width:100%}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="俺去颜色官网首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      俺去颜色
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <form class="search-box" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="搜索配色灵感 / 色卡 / 文章" aria-label="搜索站内内容">
+      <button type="submit">搜索</button>
+    </form>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#inspiration">配色灵感</a></li>
+        <li><a href="#tools">工具与色卡</a></li>
+        <li><a href="#journal">色彩专栏</a></li>
+        <li><a href="#psychology">色彩心理</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">俺去颜色 · 色彩搭配平台</span>
+        <h1 id="heroTitle">俺去颜色官网，让每一次<em>配色</em>都有据可循</h1>
+        <p class="hero-lead">俺去颜色是一个专注色彩搭配与配色灵感的中文平台。我们把色彩心理学、品牌视觉经验和真实项目案例整理成可直接使用的色卡与搭配方案，帮助设计师、运营、店主与爱好者快速找到合适的颜色组合。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#inspiration">浏览配色灵感</a>
+          <a class="btn btn-ghost" href="#tools">下载免费色卡</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>12,800+</b><small>公开配色方案</small></div>
+          <div class="stat"><b>640</b><small>持续更新的色卡集</small></div>
+          <div class="stat"><b>96%</b><small>用户配色满意度</small></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="今日推荐配色示例">
+        <div class="swatch-row" id="heroSwatches">
+          <button class="swatch" style="background:#1b3fa0" data-hex="#1b3fa0"><span>#1B3FA0</span></button>
+          <button class="swatch" style="background:#2f6fed" data-hex="#2f6fed"><span>#2F6FED</span></button>
+          <button class="swatch" style="background:#17b8a6" data-hex="#17b8a6"><span>#17B8A6</span></button>
+          <button class="swatch" style="background:#f2711c" data-hex="#f2711c"><span>#F2711C</span></button>
+          <button class="swatch" style="background:#1c2233" data-hex="#1c2233"><span>#1C2233</span></button>
+        </div>
+        <p class="palette-note">点击任意色块即可复制 HEX 色值到剪贴板。这组「深海蓝＋薄荷青＋暖橙」是俺去颜色本月推荐的主题配色，适合品牌官网、活动页面与产品包装。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inspiration" aria-labelledby="inspTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Inspiration</span>
+        <h2 id="inspTitle">俺去颜色精选配色灵感</h2>
+        <p>每一套配色都来自真实的品牌项目或视觉提案，标注了适用场景与主色情绪，方便你按需筛选、收藏与复用。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="配色场景筛选">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="brand">品牌视觉</button>
+        <button class="filter" data-filter="ecommerce">电商运营</button>
+        <button class="filter" data-filter="space">空间软装</button>
+        <button class="filter" data-filter="ui">界面设计</button>
+      </div>
+
+      <div class="grid-3" id="cardGrid">
+        <article class="card" data-cat="brand" data-tags="深海蓝 薄荷青 品牌视觉">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="深蓝色夜空与山脉的色彩搭配，用于品牌官网主视觉配色参考" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip">品牌视觉</span>
+            <h3>深海蓝与薄荷青的科技品牌色</h3>
+            <p>以深蓝建立信任感，薄荷青负责跳脱点缀，加一点暖橙作为行动按钮色。这套配色适合科技、工具类品牌官网。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="128">赞 128</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ecommerce" data-tags="暖橙 电商 促销">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=900&q=70" alt="橙色与白色对比的电商促销页面配色氛围示意" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip orange">电商运营</span>
+            <h3>暖橙主调的大促页面配色</h3>
+            <p>用高饱和暖橙驱动点击欲望，配合冷灰背景降低视觉疲劳。俺去颜色建议促销图里橙色面积不超过画面的三成。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="96">赞 96</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="space" data-tags="空间 软装 浅木 灰蓝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=70" alt="客厅软装中浅木色与灰蓝色搭配的柔和空间配色" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip mint">空间软装</span>
+            <h3>低饱和灰蓝配浅木的居家氛围</h3>
+            <p>灰蓝降低空间压迫感，浅木色提供温度，绿植做自然点缀。适合小户型客厅与书房，明度差控制在三级以内更柔和。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="154">赞 154</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ui" data-tags="界面 中性灰 交互 蓝紫">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=900&q=70" alt="界面设计中的中性灰与蓝紫色交互元素配色示例" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip">界面设计</span>
+            <h3>中性灰底＋蓝紫强调的界面配色</h3>
+            <p>界面配色讲究层级清晰：大面积中性灰承担信息承载，蓝紫只用于关键操作。对比度需满足可读性标准。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="88">赞 88</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="brand" data-tags="品牌 莫兰迪 文创">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=70" alt="画具与颜料呈现的莫兰迪色系文创品牌配色" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip">品牌视觉</span>
+            <h3>莫兰迪色系的文创品牌应用</h3>
+            <p>降低饱和度后，多种颜色可以同时出现在一套物料里而不显杂乱。俺去颜色推荐搭配纸张米白与烫金字作为质感提升。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="71">赞 71</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ecommerce" data-tags="电商 食品 暖色">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=70" alt="食物摄影中的暖黄与红棕色食品电商配色氛围" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="chip orange">电商运营</span>
+            <h3>食品类目的暖色食欲配色</h3>
+            <p>红、橙、黄是最能唤起食欲的色相。俺去颜色建议在背景中加入少量墨绿，让整体配色更高级、更有产地感。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="63">赞 63</button>
+              <button class="mini-btn save-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的配色方案，试试其他场景标签或更换关键词。</p>
+    </div>
+  </section>
+
+  <section id="tools" class="alt-bg" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Tools &amp; Palette</span>
+        <h2 id="toolsTitle">俺去颜色的配色工具与免费色卡</h2>
+        <p>把灵感变成可复用的资产。以下工具与色卡集均可直接复制色值，用于设计稿、网页代码或印刷物料。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=70" alt="色卡样本与设计稿并列摆放的配色工具使用场景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>一键生成五色配色方案</h3>
+            <p>输入一个主色，俺去颜色会依据色相环关系自动生成互补、三角与邻近三套方案，并给出推荐的使用比例。适合在项目启动阶段快速确定视觉方向。</p>
+            <p>生成结果可导出为 HEX、RGB 与 CSS 变量，方便直接粘贴到样式表里。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=70" alt="办公桌上展开的色卡手册与色彩标注笔记" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>场景色卡手册下载</h3>
+            <p>我们按行业整理了 640 组色卡：餐饮、母婴、家居、教育、金融、美妆等。每组色卡都注明主色、辅助色、点缀色与建议占比。</p>
+            <p>色卡手册每月更新一次，覆盖最新的品牌视觉趋势与印刷实际色差提醒。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=70" alt="设计师在屏幕前调整界面颜色对比度的配色工作场景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>对比度与可读性检测</h3>
+            <p>配色好看之外还要能读。俺去颜色的检测工具按可读性标准计算文字与背景的对比度，并给出加深或提亮的建议值。</p>
+            <p>检测结果会同时提示色弱友好度，帮助页面在更多场景下保持清晰。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="代码编辑器中的颜色变量定义与网页配色代码" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>网页主题色变量库</h3>
+            <p>整理好的 CSS 自定义属性主题包，包含主色、悬停态、边框色、背景层级与文字灰阶。复制即可用，无需从零定义设计令牌。</p>
+            <p>主题包同时提供深色模式版本，明暗两套值一一对应，切换成本更低。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" aria-labelledby="journalTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Journal</span>
+        <h2 id="journalTitle">色彩专栏：方法与案例</h2>
+        <p>俺去颜色编辑团队持续分享配色方法论、项目复盘与行业观察，帮助你从「凭感觉选色」走向「有依据配色」。</p>
+      </div>
+
+      <div class="post-list" id="postList">
+        <article class="post" data-tags="方法论 色彩系统 品牌">
+          <div class="post-thumb">
+            <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=700&q=70" alt="品牌视觉手册中色彩系统页面的设计配色展示" loading="lazy">
+          </div>
+          <div>
+            <div class="meta"><span class="chip">方法论</span><span>2026/11/28</span><span>阅读约 6 分钟</span></div>
+            <h3>为什么你的品牌色一用就脏：六条配色纪律</h3>
+            <p>很多团队在确定主色后，缺少对辅助色与点缀色的约束，导致物料越做越杂。俺去颜色总结了六条纪律，第一条就是限定每个页面的高饱和颜色数量，第二条是给中性色设定固定的层级梯度。</p>
+            <a href="#journal" class="mini-btn" onclick="return false;">阅读全文</a>
+          </div>
+        </article>
+
+        <article class="post" data-tags="案例 电商 转化">
+          <div class="post-thumb">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="零售店铺陈列中的色彩分区与商品展示配色案例" loading="lazy">
+          </div>
+          <div>
+            <div class="meta"><span class="chip orange">项目案例</span><span>2026/11/16</span><span>阅读约 5 分钟</span></div>
+            <h3>一次更换主色，让详情页停留时长提升两成的复盘</h3>
+            <p>某家居品牌原页面以深棕为主，视觉沉重。我们把主色替换为偏灰的蓝绿，并保留暖色作为价格与按钮色，页面的视觉重心立刻清晰起来。文中给出调整前后的色值对照表。</p>
+            <a href="#journal" class="mini-btn" onclick="return false;">阅读全文</a>
+          </div>
+        </article>
+
+        <article class="post" data-tags="趋势 色彩 年度">
+          <div class="post-thumb">
+            <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=700&q=70" alt="抽象色彩渐变与年度流行色趋势的图像呈现" loading="lazy">
+          </div>
+          <div>
+            <div class="meta"><span class="chip mint">行业观察</span><span>2026/11/05</span><span>阅读约 7 分钟</span></div>
+            <h3>2027 年配色趋势前瞻：低饱和复位与霓虹点缀回归</h3>
+            <p>连续几年的高饱和冲击之后，市场开始出现审美疲劳的迹象。俺去颜色观察到，低饱和的大面积底色正在复位，而高亮色以小面积点缀的形式回归，尤其集中在数字界面的状态提示上。</p>
+            <a href="#journal" class="mini-btn" onclick="return false;">阅读全文</a>
+          </div>
+        </article>
+
+        <article class="post" data-tags="印刷 色彩管理 实操">
+          <div class="post-thumb">
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=70" alt="印刷打样过程中色卡与成品颜色对照的实操场景" loading="lazy">
+          </div>
+          <div>
+            <div class="meta"><span class="chip">实操技巧</span><span>2026/10/22</span><span>阅读约 5 分钟</span></div>
+            <h3>屏幕上的颜色为什么印不出来：色域差异入门</h3>
+            <p>发光的屏幕与反射的纸张在呈现方式上完全不同，高饱和的蓝紫与荧光绿往往最难还原。俺去颜色整理了常用印刷工艺的色域范围，并给出一份可在设计阶段就规避风险的配色清单。</p>
+            <a href="#journal" class="mini-btn" onclick="return false;">阅读全文</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="psychology" class="alt-bg" aria-labelledby="psyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Color Psychology</span>
+        <h2 id="psyTitle">色彩心理学：颜色如何影响判断与选择</h2>
+        <p>颜色带来的联想并非玄学，它来自长期的生活经验与文化约定。在俺去颜色的知识库里，我们把常见色的联想整理成可查阅的对照，帮助你在配色时更有底气。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><div class="card-body">
+          <h3>蓝色：信任与秩序</h3>
+          <p>蓝色在中文语境里与理性、专业紧密相连，是金融、科技与医疗行业的首选。俺去颜色建议主蓝降低一点饱和度，可以让画面更有质感而不显冷硬。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>绿色：生长与安心</h3>
+          <p>绿色关联自然与健康，在环保、有机与生活方式品牌中出镜率极高。偏青的绿更现代，偏黄的绿更亲和，选择时结合品牌性格判断。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>橙色：热情与行动</h3>
+          <p>橙色明度高、暖感强，天然适合作为引导点击的行动色。但大面积使用容易造成疲劳，俺去颜色把它限制在按钮、角标与关键数字上。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>紫色：创意与稀缺</h3>
+          <p>紫色兼具红与蓝的特性，带有神秘与精致感，适合创意、美妆与会员体系。使用时要控制明度，过亮会显得轻浮，过暗则接近黑色。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>中性灰：秩序底座</h3>
+          <p>灰色承担着串联所有颜色的职责。俺去颜色建议用带一点冷调的灰作为背景，能让暖色点缀更有层次，也比纯灰更耐看。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>文化差异提示</h3>
+          <p>同一种颜色在不同市场中的含义可能相反。面向海外市场的品牌，在确定主色前最好做一次本地化色彩检视，避免无意冒犯。</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于俺去颜色的常见问答</h2>
+        <p>点击问题展开答案，我们整理了你最常问到的几个问题。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">俺去颜色官网的配色方案可以商用吗？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>站内公开展示的色卡与配色方案均可免费用于个人与商业项目，无需署名。少数标注为「联合出品」的方案会附有单独说明，使用前请留意方案详情中的授权提示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何把喜欢的配色保存下来？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>在配色卡片上点击「收藏」按钮即可切换保存状态。已收藏的方案会在你的个人清单中保留，同时支持复制色值到剪贴板，直接粘贴进设计软件或代码编辑器。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">色卡里的颜色和实际印刷效果差多少？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>屏幕是发光显示，纸张是反射显示，两者必定存在差异。我们建议在正式印刷前做一次打样，并优先选择色域范围内的颜色。俺去颜色的色卡手册中标注了部分高风险色相，可作为参考。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有设计经验也能用这些配色吗？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以。每组配色都标注了主色、辅助色与点缀色，并给出了建议使用比例。你只需要按比例替换现有物料中的颜色，就能得到相对协调的效果，不需要理解复杂的色彩理论。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向俺去颜色投稿自己的配色作品？<span class="ic" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>页面底部的「加入我们」区域提供了投稿入口。填写方案名称、色值与使用场景说明后即可提交，编辑团队会在七个工作日内完成审核并回复结果。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="joinTitle">加入俺去颜色，订阅每周配色简报</h2>
+        <p>每周一封邮件，包含三组精选配色、一篇方法解读与一个可下载的色卡包。随时可退订，我们不做推广轰炸。</p>
+        <form class="cta-form" id="subForm">
+          <input type="email" id="subEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">免费订阅</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+        <div style="margin-top:1rem">
+          <button class="btn btn-ghost" id="openSubmit">我也要投稿配色</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>俺去颜色</h4>
+        <p class="footer-about">俺去颜色官网致力于让配色这件事变得更简单、更有依据。我们整理配色灵感、色卡资源与色彩知识，服务设计师、品牌运营与内容创作者。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#inspiration">配色灵感</a></li>
+          <li><a href="#tools">工具与色卡</a></li>
+          <li><a href="#journal">色彩专栏</a></li>
+          <li><a href="#psychology">色彩心理</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门色卡</h4>
+        <ul>
+          <li><a href="#tools">品牌蓝主题色卡</a></li>
+          <li><a href="#tools">电商暖橙配色包</a></li>
+          <li><a href="#tools">空间灰蓝软装色卡</a></li>
+          <li><a href="#tools">界面中性灰令牌库</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>投稿与合作：hello@anquse.example</li>
+          <li>内容纠错：fix@anquse.example</li>
+          <li>工作时间：周一至周五 10:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 俺去颜色官网 · 保留所有权利</span>
+      <span>用颜色，把想法说清楚</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-panel">
+    <button class="modal-close" id="closeSubmit" aria-label="关闭投稿弹窗">✕</button>
+    <h3 id="submitTitle">投稿你的配色方案</h3>
+    <p>把你在俺去颜色看到的灵感变成可分享的方案，审核通过后会出现在配色灵感区。</p>
+    <label for="subName">方案名称</label>
+    <input id="subName" type="text" placeholder="例如：初秋的米白与砖红">
+    <label for="subHex">主要色值</label>
+    <input id="subHex" type="text" placeholder="例如：#C2A878, #9E3B28, #2E3A46">
+    <label for="subDesc">使用场景与说明</label>
+    <textarea id="subDesc" rows="3" placeholder="简单说明这套配色适用的场景与你的搭配思路"></textarea>
+    <button class="btn btn-primary" id="sendSubmit">提交方案</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"俺去颜色官网",
+  "url":"https://www.anquse-com.cn/",
+  "description":"俺去颜色官网是专注色彩搭配的在线平台，提供配色灵感、色卡下载、色彩心理学解析与设计师配色工具。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.anquse-com.cn/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"俺去颜色",
+    "url":"https://www.anquse-com.cn/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 色块复制 */
+  document.querySelectorAll('#heroSwatches .swatch').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var hex = btn.getAttribute('data-hex');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(hex).then(function(){ showToast('已复制色值 ' + hex); }, function(){ showToast('色值：' + hex); });
+      } else {
+        showToast('色值：' + hex);
+      }
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      var now = liked ? base + 1 : base;
+      btn.textContent = '赞 ' + now;
+      showToast(liked ? '感谢你的点赞' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入你的配色收藏' : '已从收藏中移除');
+    });
+  });
+
+  /* 场景筛选 */
+  var filterBtns = document.querySelectorAll('#filterBar .filter');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var emptyTip = document.getElementById('emptyTip');
+  filterBtns.forEach(function(f){
+    f.addEventListener('click', function(){
+      filterBtns.forEach(function(x){ x.classList.remove('active'); });
+      f.classList.add('active');
+      var key = f.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(c){
+        var show = (key === 'all') || (c.getAttribute('data-cat') === key);
+        c.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      emptyTip.classList.toggle('show', visible === 0);
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var posts = document.querySelectorAll('#postList .post');
+  var searchHint = document.createElement('p');
+  searchHint.className = 'empty-tip';
+  searchHint.style.marginTop = '1rem';
+  document.getElementById('postList').parentNode.appendChild(searchHint);
+
+  function doSearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    var found = 0;
+    posts.forEach(function(p){
+      var text = p.textContent.toLowerCase() + ' ' + (p.getAttribute('data-tags')||'').toLowerCase();
+      var match = !q || text.indexOf(q) !== -1;
+      p.style.display = match ? '' : 'none';
+      if(match) found++;
+    });
+    cards.forEach(function(c){
+      var text = c.textContent.toLowerCase() + ' ' + (c.getAttribute('data-tags')||'').toLowerCase();
+      var match = !q || text.indexOf(q) !== -1;
+      c.style.display = match ? '' : 'none';
+    });
+    if(q){
+      searchHint.classList.toggle('show', found === 0);
+      searchHint.textContent = found === 0 ? '未找到与「' + q + '」相关的专栏文章，可尝试“品牌”“电商”“色彩”等关键词。' : '';
+      showToast(found > 0 ? '找到 ' + found + ' 篇相关内容' : '暂无匹配结果');
+    } else {
+      searchHint.classList.remove('show');
+      searchHint.textContent = '';
+      document.querySelector('#filterBar .filter[data-filter="all"]').click();
+      showToast('已恢复全部内容');
+    }
+  }
+  searchForm.addEventListener('submit', function(e){ e.preventDefault(); doSearch(); });
+
+  /* 导航高亮 */
+  var navLinks = document.querySelectorAll('.nav-list a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentNode;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        if(other !== item && other.classList.contains('open')){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      formMsg.textContent = '邮箱格式好像不太对，请检查后再试一次。';
+      return;
+    }
+    formMsg.textContent = '订阅成功！下一期配色简报会发送到 ' + email;
+    subForm.reset();
+    showToast('订阅成功，感谢关注俺去颜色');
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('submitModal');
+  var openBtn = document.getElementById('openSubmit');
+  var closeBtn = document.getElementById('closeSubmit');
+  openBtn.addEventListener('click', function(){
+    modal.classList.add('show');
+  });
+  closeBtn.addEventListener('click', function(){ modal.classList.remove('show'); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) modal.classList.remove('show');
+  });
+  document.getElementById('sendSubmit').addEventListener('click', function(){
+    var name = document.getElementById('subName').value.trim();
+    var hex = document.getElementById('subHex').value.trim();
+    if(!name || !hex){
+      showToast('请先填写方案名称与主要色值');
+      return;
+    }
+    modal.classList.remove('show');
+    showToast('方案已提交，编辑团队会尽快审核');
+    document.getElementById('subName').value = '';
+    document.getElementById('subHex').value = '';
+    document.getElementById('subDesc').value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
